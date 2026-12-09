@@ -1,0 +1,1 @@
+{"title": "Acceptance 1", "prompt": "Create 1.txt in the current directory containing exactly ONE followed by a newline. This is a disposable acceptance fixture.", "workdir": "/opt/lab/.openclaw/code3/acceptance/work", "model": "gpt-5.6-sol", "reasoning": "high", "approved": true, "checks": ["test \"$(cat 1.txt)\" = \"ONE\""]}

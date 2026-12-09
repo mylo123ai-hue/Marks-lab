@@ -1,0 +1,514 @@
+{
+  "schema": "openclaw-lab.publication-manifest.v1",
+  "generated_utc": "2026-10-16T02:23:06.879005+00:00",
+  "redaction_counts": {
+    "token": 5,
+    "email": 1,
+    "ip": 0,
+    "privkey": 0
+  },
+  "included": [
+    {
+      "component": "hal",
+      "dest": "components/hal/LAB_CORE.md",
+      "kind": "doc",
+      "src_sha256": "2601ec2f74606324339e469467afe41ef9df8f4a8b9eb6cb752102726fa159df",
+      "dst_sha256": "c73a7549c8047e6095be5a8e441c4b389cb30e633a72873b733eced3b02d7a8c",
+      "sanitized": true
+    },
+    {
+      "component": "hal",
+      "dest": "components/hal/AGENTS.md",
+      "kind": "doc",
+      "src_sha256": "82fe720593b295e2cb7db630450f3ba49380e5bbf15d696e01ade0cbed67f93e",
+      "dst_sha256": "ab071a203affb8bd834d5c062b13efabda11c29d6720ba9d0059f341c580ea4d",
+      "sanitized": true
+    },
+    {
+      "component": "hal",
+      "dest": "components/hal/IDENTITY.md",
+      "kind": "doc",
+      "src_sha256": "af8d929d8fb14c424220e17815f9e68f08ed20cc57b8db600eb5180035cd2b19",
+      "dst_sha256": "af8d929d8fb14c424220e17815f9e68f08ed20cc57b8db600eb5180035cd2b19",
+      "sanitized": false
+    },
+    {
+      "component": "hal",
+      "dest": "components/hal/SOUL.md",
+      "kind": "doc",
+      "src_sha256": "3cda78f684a2a827f47a0c2c2d64604feb1a1140c7e24d8918fd1d3dfa5587eb",
+      "dst_sha256": "3cda78f684a2a827f47a0c2c2d64604feb1a1140c7e24d8918fd1d3dfa5587eb",
+      "sanitized": false
+    },
+    {
+      "component": "hal",
+      "dest": "components/hal/ROUTING_REGISTRY.md",
+      "kind": "doc",
+      "src_sha256": "1a3244e01ab37d2e1b8d6e0da069bd7f23f8e5a0c2f9d6ad74c2aa5a760d98bc",
+      "dst_sha256": "1a3244e01ab37d2e1b8d6e0da069bd7f23f8e5a0c2f9d6ad74c2aa5a760d98bc",
+      "sanitized": false
+    },
+    {
+      "component": "hal",
+      "dest": "components/hal/ROUTING_REGISTRY.json",
+      "kind": "config",
+      "src_sha256": "322ea4a9c3160664c3ae39ff9db9e7c989879fe53595765eb4f51b564054646b",
+      "dst_sha256": "ccec28a5aeaeb068348426339fdddd431fb1df8521642afd1101ab706fe04b6f",
+      "sanitized": true
+    },
+    {
+      "component": "project-sync",
+      "dest": "components/project-sync/hal_project_sync.py",
+      "kind": "code",
+      "src_sha256": "3dcfbb9d105da89437310f77da072393da1a647e3384e2a077bcf8c26a0d0c70",
+      "dst_sha256": "3eb9590b8ada6e502b96ee145de76da0bd10c5f77e642f08dfc8509ac70ae394",
+      "sanitized": true
+    },
+    {
+      "component": "project-sync",
+      "dest": "components/project-sync/project_sync.py",
+      "kind": "code",
+      "src_sha256": "1088f2eef9c43074a8c982be7e9dffe453f976a3e09746e85d5f3db1a1b2cce3",
+      "dst_sha256": "af448a9a21670963b11fda7a88ba6789b5f7312f1a6769eed1929b3df9892084",
+      "sanitized": true
+    },
+    {
+      "component": "project-sync",
+      "dest": "components/project-sync/work_status.py",
+      "kind": "code",
+      "src_sha256": "012cf85d66ce430c438c8a696ea787685e48a9f6eae18072fdac33d3346df594",
+      "dst_sha256": "a9f5f41a87c9792ccf06f6e78513a030bdd590d92ad0d2ad4122876a9d3aab28",
+      "sanitized": true
+    },
+    {
+      "component": "project-sync",
+      "dest": "components/project-sync/tests/test_hal_project_sync.py",
+      "kind": "test",
+      "src_sha256": "1dd80ae5a0e4b338c1f260236d6fb01f884108c1f882a9a105fa28fad49c1396",
+      "dst_sha256": "1dd80ae5a0e4b338c1f260236d6fb01f884108c1f882a9a105fa28fad49c1396",
+      "sanitized": false
+    },
+    {
+      "component": "project-sync",
+      "dest": "components/project-sync/tests/test_project_sync_local_repair.py",
+      "kind": "test",
+      "src_sha256": "06824a83358bbc917deb53934b7a3f398cc992172cf84c10b3b07201051bd38a",
+      "dst_sha256": "06824a83358bbc917deb53934b7a3f398cc992172cf84c10b3b07201051bd38a",
+      "sanitized": false
+    },
+    {
+      "component": "project-sync",
+      "dest": "components/project-sync/tests/test_work_status.py",
+      "kind": "test",
+      "src_sha256": "f073b7acc6cdf5ac9674cbf32154991792ba7a54f076c0a03ef266adec018235",
+      "dst_sha256": "b2c77de9c7aa30a531c75060b5110517fc995890c262feb4f7bdf9bb8e144abe",
+      "sanitized": true
+    },
+    {
+      "component": "project-sync",
+      "dest": "components/project-sync/PROJECT_SYNC_LOCAL_MIGRATION.md",
+      "kind": "doc",
+      "src_sha256": "273629d080719d6b768b5764764293957e7032ec8882604096dd9df4576e503d",
+      "dst_sha256": "e54151462883a734443268ef64eba35daed65306cae8231ec429ae7c2463abb8",
+      "sanitized": true
+    },
+    {
+      "component": "project-sync",
+      "dest": "components/project-sync/HANDOFF.md",
+      "kind": "doc",
+      "src_sha256": "5f6cb9aee13738f58382b4b65624d0889db1153f899a35e4dfd5b7f0668f4f13",
+      "dst_sha256": "5f6cb9aee13738f58382b4b65624d0889db1153f899a35e4dfd5b7f0668f4f13",
+      "sanitized": false
+    },
+    {
+      "component": "project-sync",
+      "dest": "components/project-sync/ui/index.html",
+      "kind": "code",
+      "src_sha256": "3de3496ad7f2f25429983fcefb5c9a37c6203f946de9cf3b22c203914b9e8841",
+      "dst_sha256": "3de3496ad7f2f25429983fcefb5c9a37c6203f946de9cf3b22c203914b9e8841",
+      "sanitized": false
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/core.py",
+      "kind": "code",
+      "src_sha256": "2ebad69f000f9684f4fdb5f8796f2bb14416b666ec7f3a7c3045d6ab1435aeda",
+      "dst_sha256": "b215e5ac632fef06c71de2e16008869b31b52ce82e96e4da696815dd003fb313",
+      "sanitized": true
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/brute_force.py",
+      "kind": "code",
+      "src_sha256": "77b044612a4c42fc224734588c215aa009c77b3cb46b2c6ca62a0e5fdb70bc72",
+      "dst_sha256": "77b044612a4c42fc224734588c215aa009c77b3cb46b2c6ca62a0e5fdb70bc72",
+      "sanitized": false
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/dashboard.py",
+      "kind": "code",
+      "src_sha256": "494256844f5c9e9bd0cbdaa3edb604539d259daaf669231e81317d2f2a3f4117",
+      "dst_sha256": "494256844f5c9e9bd0cbdaa3edb604539d259daaf669231e81317d2f2a3f4117",
+      "sanitized": false
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/bin/code3",
+      "kind": "code",
+      "src_sha256": "d3ffdb17833583cc3efdb1d72aa80f3ce3a56649fa34af56e0496355e29ab7bc",
+      "dst_sha256": "d3ffdb17833583cc3efdb1d72aa80f3ce3a56649fa34af56e0496355e29ab7bc",
+      "sanitized": false
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/schemas/completion-v2.schema.json",
+      "kind": "config",
+      "src_sha256": "a53e8c449886b6a2997dde8bad4bcdb6c89443c666b6b4a535960dc4030b961b",
+      "dst_sha256": "a53e8c449886b6a2997dde8bad4bcdb6c89443c666b6b4a535960dc4030b961b",
+      "sanitized": false
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/config.example.json",
+      "kind": "config",
+      "src_sha256": "5d89ec91977d46026b0b344f5f25e4013f91906d787d8b64584d007370d159d0",
+      "dst_sha256": "1c881b87c2f55bd9019385a548458e9bccc213ed336fab320a0b8b6e227e6086",
+      "sanitized": true
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/README.md",
+      "kind": "doc",
+      "src_sha256": "7006e16edfa385801594f054a564325fb634dd3925e82962e96b7a83ce807cff",
+      "dst_sha256": "ba7236ebaf78cec8cfb2bb5224c3888bbcd0253a59fdcfab7fd2be03f1ffeded",
+      "sanitized": true
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/TWO_HOUR_CYCLE_TEMPLATE.md",
+      "kind": "doc",
+      "src_sha256": "990ed7c7c7f8f3002ceca632ccff652662aef3d94ba2ee2b04af7d0aed5bf8a2",
+      "dst_sha256": "990ed7c7c7f8f3002ceca632ccff652662aef3d94ba2ee2b04af7d0aed5bf8a2",
+      "sanitized": false
+    },
+    {
+      "component": "neural",
+      "dest": "components/neural/neuralctl",
+      "kind": "code",
+      "src_sha256": "1316aeff15eb7db339d954728ebc68d9ad82ede6a1b72582082c7408fdaec0a0",
+      "dst_sha256": "61ac24e236e419d67473295db8813138b2cf1ac64ab45f6cd8f092b1ff252006",
+      "sanitized": true
+    },
+    {
+      "component": "neural",
+      "dest": "components/neural/tests/test_neuralctl.py",
+      "kind": "test",
+      "src_sha256": "95b2c2d5b7037fc059da3c05801bf14ee04ba5be3e66b1f57aa64a41e5cadc32",
+      "dst_sha256": "95b2c2d5b7037fc059da3c05801bf14ee04ba5be3e66b1f57aa64a41e5cadc32",
+      "sanitized": false
+    },
+    {
+      "component": "neural",
+      "dest": "components/neural/README.md",
+      "kind": "doc",
+      "src_sha256": "b5cd3e0c1142df7bc2e8a3c7c31ae20fcd8ad3b0d7682d2993921fb7f7b757bf",
+      "dst_sha256": "ae898dc7b9e1002b4069989c51842981bf57108fbbb25cbcf284e5259ee4569b",
+      "sanitized": true
+    },
+    {
+      "component": "neural",
+      "dest": "components/neural/C0_TO_OPENCLAW.md",
+      "kind": "doc",
+      "src_sha256": "b486177410beaf7294676cc2ffcae8184d2e1b6b1eddafb1275e5b043e438480",
+      "dst_sha256": "b486177410beaf7294676cc2ffcae8184d2e1b6b1eddafb1275e5b043e438480",
+      "sanitized": false
+    },
+    {
+      "component": "neural",
+      "dest": "components/neural/OPENCLAW_TO_C0.md",
+      "kind": "doc",
+      "src_sha256": "cc5234915389f0abbf714a3cd4232575387480eb5ebed0d55c53204d1cd9c9e4",
+      "dst_sha256": "cc5234915389f0abbf714a3cd4232575387480eb5ebed0d55c53204d1cd9c9e4",
+      "sanitized": false
+    },
+    {
+      "component": "wiki",
+      "dest": "components/wiki/dashboard_snapshot.py",
+      "kind": "code",
+      "src_sha256": "299100fc66e34e48724c64938d7360d59878f1200f5183029461dd9a6296160a",
+      "dst_sha256": "299100fc66e34e48724c64938d7360d59878f1200f5183029461dd9a6296160a",
+      "sanitized": false
+    },
+    {
+      "component": "wiki",
+      "dest": "components/wiki/current_state_snapshot.py",
+      "kind": "code",
+      "src_sha256": "da72106eb3c56af7d26681d5664df107c4afb54cf88f6eecc6788ad2c4a1d893",
+      "dst_sha256": "8cf077b16c2d1d52d9a4021e90ee4c1cf8bbed68472a05fd39ea998b1f790f42",
+      "sanitized": true
+    },
+    {
+      "component": "wiki",
+      "dest": "components/wiki/model_routing_health.py",
+      "kind": "code",
+      "src_sha256": "1b408985795a4f0d56301ebaa86f5aac12e384eb93e3fa41836929e9ec3f9c5d",
+      "dst_sha256": "1b408985795a4f0d56301ebaa86f5aac12e384eb93e3fa41836929e9ec3f9c5d",
+      "sanitized": false
+    },
+    {
+      "component": "wiki",
+      "dest": "components/wiki/semantic_router_routing_writer.mjs",
+      "kind": "code",
+      "src_sha256": "703714a3b4eafbc7737317a548a24817015ccabc089b842a83ca3caaabf3f533",
+      "dst_sha256": "69fd66035199b9c23cabf5e7dd15bfb57a5553be932fad0524f6003996e7a063",
+      "sanitized": true
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/bridge.py",
+      "kind": "code",
+      "src_sha256": "054ccf2b8bb95a3b3f9c2d8f9dc57373c3861d305d1bfdca95564954bc00cc19",
+      "dst_sha256": "e455822e496243d3e9c4f1152667dc5222962c1b36b44957adbc6b4bc774492b",
+      "sanitized": true
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/index.html",
+      "kind": "code",
+      "src_sha256": "ff45b1f3358ee8949193dac029b2839089ca3b217b426c0646226193d85bdec5",
+      "dst_sha256": "43272178f0ec583002d4ba31a1ffca3a1dfb38ce9811dbf074d5b23a67177ced",
+      "sanitized": true
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/verify.py",
+      "kind": "code",
+      "src_sha256": "a1c6a28cfe7618ff8674c84d4e205ae549dc8f7ece4cedd19ce111c45c26e1e4",
+      "dst_sha256": "2a815172173b56f43d511f73e9eeef3b8be7470abe7a55c0f22e8df967cd4758",
+      "sanitized": true
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/usage_jobs.py",
+      "kind": "code",
+      "src_sha256": "55d74aa215ccd424cba31a8f310e2597645c57040edf3c3cee658b0d4996a108",
+      "dst_sha256": "9a6966749532a5d4aeac1825dad428a219c211f0d5ea052e4b665807b370ff80",
+      "sanitized": true
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/tests/test_bridge.py",
+      "kind": "test",
+      "src_sha256": "83cf01b9f154ee9b7baaa04a43e9ee0b1dd19d2054cecbbe1ccaaf2f467223c4",
+      "dst_sha256": "213807d248d3ed1bea14cae7a480074a181faae009dc339d5f2b49f80c35094f",
+      "sanitized": true
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/tests/test_usage_jobs.py",
+      "kind": "test",
+      "src_sha256": "d65b4b89ef84f8d06caf1baa7bf147b2b724d1073542e0873305e405959f4238",
+      "dst_sha256": "d65b4b89ef84f8d06caf1baa7bf147b2b724d1073542e0873305e405959f4238",
+      "sanitized": false
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/tests/test_command_centre.js",
+      "kind": "test",
+      "src_sha256": "dfd9262797764bf14c603eb8c2a02c9aa6a6c4da9f52d865bc9c7c425fc6ac95",
+      "dst_sha256": "ded260a2d878f4afca3256175d8bca539f49481cd44d3e89d6ca465e4a7b941f",
+      "sanitized": true
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/tests/test_change_tracker.js",
+      "kind": "test",
+      "src_sha256": "96c760ac6124d925476f40ac600c2f1abfc37a0a40ca1712f8e3f0561f5a99b6",
+      "dst_sha256": "072ff91ecdbf75b8e7095fcc6d3742ac9879fe52a65f912732d5502f042e3b2f",
+      "sanitized": true
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/tests/test_neural_refresh.js",
+      "kind": "test",
+      "src_sha256": "3cff92e9e51f77dc56e8b8849d039c775f34530d83aaaf63b2c43ec621a66f46",
+      "dst_sha256": "3cff92e9e51f77dc56e8b8849d039c775f34530d83aaaf63b2c43ec621a66f46",
+      "sanitized": false
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/lab-dashboard/index.html",
+      "kind": "code",
+      "src_sha256": "5cf90a90997612bef2c175152370a68358830380ceede6d56a2ef954aacde48f",
+      "dst_sha256": "5cf90a90997612bef2c175152370a68358830380ceede6d56a2ef954aacde48f",
+      "sanitized": false
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/lab-dashboard/app.js",
+      "kind": "code",
+      "src_sha256": "24c847a58cb38e3596b6d85c0f13da19acabadf6121f191048fd84e2f49b786d",
+      "dst_sha256": "24c847a58cb38e3596b6d85c0f13da19acabadf6121f191048fd84e2f49b786d",
+      "sanitized": false
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/lab-dashboard/styles.css",
+      "kind": "code",
+      "src_sha256": "83e5a17835c8765d04d85c18dc40f9d228369e9a7bfe8cd475abefe328778ec5",
+      "dst_sha256": "83e5a17835c8765d04d85c18dc40f9d228369e9a7bfe8cd475abefe328778ec5",
+      "sanitized": false
+    },
+    {
+      "component": "mission-control",
+      "dest": "components/mission-control/lab-dashboard/tests/test.js",
+      "kind": "test",
+      "src_sha256": "52b67e40bbace7a1c3633a2c74bd330783e9ffe50b1cf3038d02741b3bd33f24",
+      "dst_sha256": "1609cae23ce71891df0570b3347d8e3fb4b2413d2964c1dc66c78f834dbca068",
+      "sanitized": true
+    },
+    {
+      "component": "examples",
+      "dest": "examples/bargain-hunter/capability.js",
+      "kind": "example",
+      "src_sha256": "7f01d39aabcbfa3677bf1a29f56fe06d5e0af879bf05aad1c7020b71f3077df3",
+      "dst_sha256": "7f01d39aabcbfa3677bf1a29f56fe06d5e0af879bf05aad1c7020b71f3077df3",
+      "sanitized": false
+    },
+    {
+      "component": "examples",
+      "dest": "examples/pdf-style/charcoal_amber_v2.py",
+      "kind": "example",
+      "src_sha256": "ca019c3d5ee60bba6564f7f7e8f01e242f1d1e3af537f8bf5b2fc6f652b8e557",
+      "dst_sha256": "ca019c3d5ee60bba6564f7f7e8f01e242f1d1e3af537f8bf5b2fc6f652b8e557",
+      "sanitized": false
+    },
+    {
+      "component": "examples",
+      "dest": "examples/lab-blog/scripts/build.py",
+      "kind": "example",
+      "src_sha256": "c046594b6d22b3b8371e92486af2e01c9fe4e5f8eb1d6a1a264a0036e272ed7a",
+      "dst_sha256": "c046594b6d22b3b8371e92486af2e01c9fe4e5f8eb1d6a1a264a0036e272ed7a",
+      "sanitized": false
+    },
+    {
+      "component": "examples",
+      "dest": "examples/lab-blog/scripts/daily_publish.py",
+      "kind": "example",
+      "src_sha256": "cb114083d599fea79b02262b44285abe5c803752f04dbad01e254fd6fc17ec3b",
+      "dst_sha256": "cb114083d599fea79b02262b44285abe5c803752f04dbad01e254fd6fc17ec3b",
+      "sanitized": false
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/acceptance/specs/1.json",
+      "kind": "config",
+      "src_sha256": "e8ca188389b00b3476fb20eaace669d1354a618b21b3ad9dcd61470027de5389",
+      "dst_sha256": "98f8940ff945b9b2e88b6773e6c4d87c1df1148b7dbcc5513dae2cdcf6a8ce5c",
+      "sanitized": true
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/acceptance/specs/2.json",
+      "kind": "config",
+      "src_sha256": "962bf1669431f3a36de35ab58741c063056904f6ab2d528c9fb993e229c2ad91",
+      "dst_sha256": "0d2ad7a50a1bae2b49c3869d24061cad30bb147da123f4e285a4641c9bb522b0",
+      "sanitized": true
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/acceptance/specs/3.json",
+      "kind": "config",
+      "src_sha256": "fc948eb35d12e69d7fe869f209e6ef1f37c65f1e1646e54493272db84522cd6b",
+      "dst_sha256": "b722a18152c1f8452a180a9d8d1f436c71000dae9c58813765f14179206facee",
+      "sanitized": true
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/acceptance/specs/4.json",
+      "kind": "config",
+      "src_sha256": "4e17560417fdf1a569598afe99c7068777358f2359cc8bdd47cbf8c5bf707306",
+      "dst_sha256": "5e3649e527e7176c4fbad2c7ff0e00bc3dd90c177e4e7a605c60a4e3ce8ce0ad",
+      "sanitized": true
+    },
+    {
+      "component": "code3",
+      "dest": "components/code3/acceptance/specs/5.json",
+      "kind": "config",
+      "src_sha256": "138db50b1da5472ae5395febf2003159ba234ec310f9470e444812e33ead7936",
+      "dst_sha256": "a75e47de75c60645dd51936b75059ac5f6ce78499df8e04d4b930c31d58021c6",
+      "sanitized": true
+    },
+    {
+      "component": "examples",
+      "dest": "examples/lab-blog/tests/test_daily_publish.py",
+      "kind": "test",
+      "src_sha256": "6c568ca8033d7d35dd9dad22292b781b56c482831a9982f1cb19486ba38a875d",
+      "dst_sha256": "6c568ca8033d7d35dd9dad22292b781b56c482831a9982f1cb19486ba38a875d",
+      "sanitized": false
+    },
+    {
+      "component": "examples",
+      "dest": "examples/lab-blog/tests/test_site.py",
+      "kind": "test",
+      "src_sha256": "1225f9f74b11d7e7dbb0fe5b172a73971d4da84cbfadc14a31c0a26062ee4c43",
+      "dst_sha256": "1225f9f74b11d7e7dbb0fe5b172a73971d4da84cbfadc14a31c0a26062ee4c43",
+      "sanitized": false
+    }
+  ],
+  "not_included": [],
+  "clearance": {
+    "reviewed_files": 91,
+    "scanner_findings_total": 145,
+    "scanner_findings_real": 0,
+    "audited_false_positives": [
+      "components/mission-control/tests/test_bridge.py",
+      "components/neural/OPENCLAW_TO_C0.md",
+      "components/neural/tests/test_neuralctl.py",
+      "manifest/allowlist.json",
+      "manifest/manifest.json"
+    ],
+    "tools": {
+      "detect-secrets": "1.5.0",
+      "scan_private.py": "1.0",
+      "verify_repo.py": "1.0",
+      "python": "3.14.4",
+      "node": "24.21.0"
+    },
+    "component_verification": {
+      "hal": "included: LAB_CORE, role file, identity, soul, routing registry",
+      "project-sync": "included: hal_project_sync, project_sync, work_status, 3 test suites, UI; hal_project_sync imports clean",
+      "code3": "included: core, brute_force, dashboard, bin/code3, completion schema, config template, acceptance specs",
+      "neural": "included: neuralctl, test suite, docs",
+      "wiki": "included: snapshot projections and router writer",
+      "mission-control": "included: bridge, verify, usage_jobs, dashboards, tests; lab-dashboard test PASS; Command Centre, Neural refresh and Change Tracker browser suites cannot run without excluded backup/frontend prerequisites"
+    },
+    "tests": {
+      "python_passing": {
+        "examples/lab-blog test_site": "3 passed",
+        "examples/lab-blog test_daily_publish": "8 passed",
+        "mission-control focused redaction regressions": "2 passed",
+        "mission-control test_usage_jobs": "8 passed; date-window tests use an optional fixed clock while production defaults to current UTC time",
+        "mission-control test_bridge": "18 passed; 3 Research Bureau cases skipped because required fixtures/assets are absent",
+        "project-sync test_hal_project_sync": "18 passed",
+        "project-sync test_work_status": "26 passed",
+        "neural test_neuralctl": "103 passed",
+        "project-sync test_project_sync_local_repair": "13 passed using a self-contained temporary-data fixture and in-memory Drive transport derived from project_sync.py and PROJECT_SYNC_LOCAL_MIGRATION.md; no production code changed"
+      },
+      "js": {
+        "lab-dashboard test.js": "PASS",
+        "test_command_centre.js": "NOT RUNNABLE: excluded pre-edit backup baseline absent",
+        "test_neural_refresh.js": "NOT RUNNABLE: excluded components/neural/index.html absent",
+        "test_change_tracker.js": "NOT RUNNABLE: excluded components/mission-control/app.js absent"
+      },
+      "syntax": "In-memory Python compile passed for 25 files; node --check passed for 7 JavaScript files; no bytecode output",
+      "full_suite_limitations": "Mission Control Research Bureau has 3 skipped cases because required fixtures/assets are absent. Command Centre, Neural refresh, and Change Tracker browser wrappers reported SKIP because their documented subject assets are absent. These are skips, not passes. The Phase 4 detect-secrets baseline was not rerun in this executor; Phase 7 tools/scan_private.py reported 0 findings."
+    },
+    "phase7": {
+      "remote_baseline": "8dbd466692552dfe9be07bf950615971378e2a88",
+      "private_visibility": "Pre-integration read from the authorized GitHub connector: repository private, default branch main, commit 8dbd466692552dfe9be07bf950615971378e2a88. The matching local commit object has tree 5e30aca800386f50bef4aa682119c26359fb6068. The connector confirmed the main commit but its normalized response did not expose the tree SHA. gh is unavailable and direct git ls-remote fails with Invalid username or token in this executor; no credential values were inspected or changed.",
+      "scanner": "tools/scan_private.py scanned 99 working-tree text files with 0 findings; 115 unique reachable text blobs at local origin/main scanned with 0 findings"
+    }
+  }
+}

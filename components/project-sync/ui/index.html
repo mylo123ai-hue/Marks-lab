@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101714">
+  <title>Project Sync · Live status</title>
+  <link rel="stylesheet" href="/neural/styles.css">
+  <style>
+    .status-pill{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:9px;font-weight:850;letter-spacing:.1em;color:var(--green)}
+    .status-pill.status-partial{color:var(--amber)}.status-pill.status-error{color:var(--red)}
+    .task-list{display:grid;gap:14px}.task-card{padding:20px 22px}.task-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}.task-top h2{font-size:18px;margin:0 0 5px}.task-id{font:10px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--faint);overflow-wrap:anywhere}.task-facts{display:flex;gap:9px 20px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin:14px 0}.task-facts strong{color:var(--text);font-weight:650}.request-box,.result-box{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.request-box h3,.result-box h3{font-size:11px;margin:0 0 10px}.request-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 18px}.request-grid div{min-width:0}.request-grid dt{font-size:9px;color:var(--faint);margin-bottom:3px}.request-grid dd{font-size:11px;margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.result-box p,.result-box li{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.result-box strong{color:var(--text)}.result-box ul{padding-left:19px}.empty-state{padding:22px}.poll-note{font-size:10px;color:var(--faint)}
+    @media(max-width:640px){.task-card{padding:16px}.request-grid{grid-template-columns:1fr}.task-top{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <header class="topbar"><a class="brand" href="/" aria-label="Lab home"><span class="brand-mark" aria-hidden="true">P</span><span>PROJECT SYNC<span class="brand-sub"> / READ-ONLY STATUS</span></span></a><nav aria-label="Dashboard navigation"><a href="/">Lab home</a><a href="/neural/">Neural</a></nav><span id="status" class="status-pill status-partial" role="status" aria-live="polite">CONNECTING</span></header>
+  <main id="main"><section class="intro"><div><p class="eyebrow">PROJECT STATUS <span>/</span> OWNER FILES</p><h1>Task and<br><em>handoff status.</em></h1><p class="lede">Current safe task metadata, normalized results and whitelisted request packet fields read directly from PROJECT SYNC owner files.</p></div><aside class="capture-card"><span class="label">LAST OBSERVATION</span><time id="observed">Waiting for first response</time><div class="capture-divider"></div><span class="label">REFRESH</span><span>Every 30 seconds while this page is open</span></aside></section>
+    <div class="snapshot-note" role="note"><span class="note-icon" aria-hidden="true">i</span><p><strong>Read-only view.</strong> Request packet fields appear only while the owner request file exists. They become unavailable after deletion. Raw artifacts, transport bodies, sessions and control actions are not shown.</p></div>
+    <div id="tasks" class="task-list" aria-live="polite"><article class="panel empty-state">Loading current task records…</article></div>
+    <p class="poll-note">No queue controls, task actions, retained request copies or background polling service.</p>
+  </main>
+  <footer><span>PROJECT SYNC / OWNER FILE PROJECTION</span><span>GET only · refresh while page is open</span><a href="#main">Back to top ↑</a></footer>
+<script>
+(() => {
+  const list = document.getElementById('tasks'), status = document.getElementById('status'), observed = document.getElementById('observed');
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const fields = [['objective','Objective'],['requested_action','Requested action'],['scope','Scope'],['acceptance_criteria','Acceptance criteria']];
+  function taskCard(task) {
+    const req = task.request || {available:false,fields:{}};
+    const request = req.available
+      ? `<div class="request-box"><h3>Current request packet</h3><dl class="request-grid">${fields.map(([key,label]) => `<div><dt>${label}</dt><dd>${esc(req.fields?.[key] || 'Not provided')}</dd></div>`).join('')}</dl></div>`
+      : '<div class="request-box"><h3>Request packet</h3><p class="muted">Unavailable: the owner request file is absent or could not be read.</p></div>';
+    const result = task.result ? `<div class="result-box"><h3>Normalized result</h3>${task.result.summary ? `<p><strong>Summary:</strong> ${esc(task.result.summary)}</p>` : ''}${task.result.recommendation ? `<p><strong>Recommendation:</strong> ${esc(task.result.recommendation)}</p>` : ''}${task.result.next_action ? `<p><strong>Next action:</strong> ${esc(task.result.next_action)}</p>` : ''}${['verified','unknown'].map(key => Array.isArray(task.result[key]) && task.result[key].length ? `<p><strong>${key === 'verified' ? 'Verified' : 'Unknown'}:</strong></p><ul>${task.result[key].map(item => `<li>${esc(item)}</li>`).join('')}</ul>` : '').join('')}</div>` : '<div class="result-box"><h3>Normalized result</h3><p class="muted">No result recorded.</p></div>';
+    return `<article class="panel task-card"><div class="task-top"><div><h2>${esc(task.status || 'OTHER')} <span class="unit-state">/ ${esc(task.phase || 'OTHER')}</span></h2><div class="task-id">Task ${esc(task.task_id)}</div></div><span class="status ${task.status === 'RUNNING' ? 'status-partial' : task.status === 'DONE' || task.status === 'COMPLETED' ? 'status-verified' : 'status-unknown'}"><span></span>${esc(task.notification_status || 'OTHER')} NOTICE</span></div><div class="task-facts"><span>Created <strong>${esc(task.created_at || 'Unavailable')}</strong></span><span>Started <strong>${esc(task.started_at || 'Unavailable')}</strong></span><span>Finished <strong>${esc(task.finished_at || 'In progress')}</strong></span></div>${request}${result}</article>`;
+  }
+  async function refresh() {
+    try {
+      const response = await fetch(`https://${location.hostname}:9443/api/lab/project-sync`, {cache:'no-store', credentials:'omit'});
+      if (!response.ok) throw new Error('request failed');
+      const data = await response.json();
+      observed.textContent = data.observed_at || 'Unavailable';
+      const stamp = Date.parse(data.observed_at || '');
+      const stale = Number.isFinite(stamp) && Date.now() - stamp > 120000;
+      status.className = `status-pill status-${stale || data.status !== 'verified' ? 'partial' : 'verified'}`;
+      status.textContent = stale ? 'STALE' : String(data.status || 'error').toUpperCase();
+      list.innerHTML = (data.tasks || []).length ? data.tasks.map(taskCard).join('') : '<article class="panel empty-state">No readable task records are available.</article>';
+    } catch (_) {
+      status.className = 'status-pill status-error'; status.textContent = list.dataset.loaded ? 'STALE / ERROR' : 'ERROR';
+      if (!list.dataset.loaded) list.innerHTML = '<article class="panel empty-state">PROJECT SYNC owner data is currently unavailable. The page will retry in 30 seconds.</article>';
+    }
+    list.dataset.loaded = 'true';
+  }
+  refresh();
+  window.setInterval(refresh, 30000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c12">
+  <meta name="description" content="Private launchpad for OpenClaw Lab websites.">
+  <title>OpenClaw Lab</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #090c12;
+      color: #edf2fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --muted: #8995a9;
+      --line: rgba(154, 178, 210, .14);
+      --cyan: #58d9ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% -14%, rgba(29, 97, 132, .2), transparent 48rem),
+        #090c12;
+    }
+    main { width: min(100% - 40px, 1000px); margin: 0 auto; padding: 76px 0 56px; }
+    .brand { display: flex; align-items: center; gap: 13px; margin-bottom: 52px; }
+    .mark {
+      display: grid; width: 39px; height: 39px; place-items: center;
+      border: 1px solid rgba(88, 217, 238, .55); border-radius: 12px;
+      color: var(--cyan); box-shadow: 0 0 24px rgba(51, 206, 231, .12), inset 0 0 16px rgba(51, 206, 231, .08);
+    }
+    .mark svg { width: 22px; height: 22px; }
+    .brand-name { font-size: 13px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .brand-name span { color: var(--muted); font-weight: 500; }
+    h1 { margin: 0; font-size: clamp(36px, 6vw, 54px); line-height: 1.05; letter-spacing: -.045em; font-weight: 650; }
+    .intro { margin: 13px 0 35px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      --accent: #58d9ee;
+      position: relative; min-height: 164px; padding: 23px 23px 20px;
+      overflow: hidden; border: 1px solid var(--line); border-radius: 15px;
+      background: linear-gradient(145deg, rgba(19, 26, 37, .96), rgba(13, 18, 27, .96));
+      transition: border-color .18s ease, transform .18s ease, background .18s ease;
+    }
+    .card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--accent); opacity: .78; }
+    .card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 44%, var(--line)); background: linear-gradient(145deg, rgba(22, 31, 44, .98), rgba(14, 20, 30, .98)); }
+    .card h2 { margin: 0; font-size: 18px; font-weight: 620; letter-spacing: -.015em; }
+    .card p { margin: 8px 0 19px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .open { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 12px; font-weight: 650; text-decoration: none; letter-spacing: .025em; }
+    .open svg { width: 13px; height: 13px; transition: transform .18s ease; }
+    .open:hover svg { transform: translate(2px, -2px); }
+    .open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+    .belfast-v2 { --accent: #58d9ee; }
+    .arcade { --accent: #b3a0ff; }
+    .dreams { --accent: #ed9ac7; }
+    .chess { --accent: #e6bd77; }
+    .wiki { --accent: #9fb6f5; }
+    .lab-blog { --accent: #8ed6b1; }
+    .project-sync { --accent: #e8b96d; }
+    .research-bureau { --accent: #b7a4ff; }
+    .bargain-hunter { --accent: #e8b96d; }
+    .usage-jobs { --accent: #f0a66d; }
+    .openclaw-admin { --accent: #9fb6f5; }
+    footer { margin-top: 31px; color: #647084; font-size: 11px; letter-spacing: .04em; }
+    @media (max-width: 620px) {
+      main { width: min(100% - 32px, 440px); padding: 43px 0 35px; }
+      .brand { margin-bottom: 40px; }
+      .intro { margin-bottom: 27px; }
+      .grid { grid-template-columns: 1fr; gap: 11px; }
+      .card { min-height: 146px; padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand" aria-label="OpenClaw Lab">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4l8-4.6Z" stroke="currentColor" stroke-width="1.35"/><path d="m8.1 9.1 3.9-2.2 3.9 2.2v5.8L12 17.1l-3.9-2.2V9.1Z" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>
+      </div>
+      <div class="brand-name">OpenClaw <span>Lab</span></div>
+    </div>
+    <h1>Lab home</h1>
+    <p class="intro">A quiet place to start.</p>
+    <section class="grid" aria-label="Lab websites">
+      <article class="card mission-control">
+        <h2>Mission Control</h2>
+        <p>Read-only operational overview and source freshness</p>
+        <a class="open" href="/lab-dashboard/" aria-label="Open Mission Control">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card">
+        <h2>CODE3</h2>
+        <p>AI engineering and job queue</p>
+        <a class="open" href="/code3/">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card belfast-v2">
+        <h2>Belfast V2 · GTA 1</h2>
+        <p>Belfast V2 browser game</p>
+        <a class="open" href="/arcade/belfast-v2/">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card arcade">
+        <h2>Belfast Arcade</h2>
+        <p>Private browser games</p>
+        <a class="open" href="/arcade/">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card dreams">
+        <h2>Dream Gallery</h2>
+        <p>Agent dream image gallery</p>
+        <a class="open" href="/dreams/">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card chess">
+        <h2>Chess</h2>
+        <p>Private chess site</p>
+        <a class="open" href="/chess/">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card wiki">
+        <h2>Wiki</h2>
+        <p>Private static Lab field guide</p>
+        <a class="open" href="/wiki/">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card lab-blog">
+        <h2>Lab Blog</h2>
+        <p>OpenClaw Lab history and field notes</p>
+        <a class="open" href="/lab-blog/" aria-label="Open Lab Blog">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card project-sync">
+        <h2>Project Sync</h2>
+        <p>Live read-only task, handoff and result status</p>
+        <a class="open" href="/project-sync/" aria-label="Open Project Sync dashboard">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card usage-jobs">
+        <h2>Lab Usage &amp; Jobs</h2>
+        <p>Recorded model usage, measured runtime cost, and job outcomes across the Lab</p>
+        <a class="open" href="/usage-jobs/" aria-label="Open Lab Usage and Jobs dashboard">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card openclaw-admin">
+        <h2>OpenClaw Admin</h2>
+        <p>Start a new session with HAL</p>
+        <a class="open" href="https://labhost.tailnet-example.ts.net/new?agentId=main" aria-label="Open OpenClaw Admin new session with HAL">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card research-bureau">
+        <h2>Research Bureau</h2>
+        <p>Read-only dossiers, evidence, open questions, and pass history for ten assets</p>
+        <a class="open" href="/research-bureau/" aria-label="Open Research Bureau dashboard">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card bargain-hunter">
+        <h2>Bargain Hunter</h2>
+        <p>HAL managed product searches with a read-only central dashboard</p>
+        <a class="open" href="/bargain-hunter/" aria-label="Open Bargain Hunter dashboard">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+    </section>
+    <article class="card" style="--accent: #80d8bd">
+        <h2>Neural Dashboard</h2>
+        <p>Read-only VPS and runtime evidence snapshots, labeled by source and observation time</p>
+        <a class="open" href="/neural/">Open <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+    <footer>OPENCLAW LAB · PRIVATE</footer>
+  </main>
+</body>
+</html>

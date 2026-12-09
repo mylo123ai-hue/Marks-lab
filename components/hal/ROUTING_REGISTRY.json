@@ -1,0 +1,255 @@
+{
+  "version": 3,
+  "default_agent": "main",
+  "agent_selection_before_model_selection": true,
+  "routes": [
+    {
+      "match": [
+        "current VPS/runtime truth",
+        "current service health",
+        "post-change runtime verification"
+      ],
+      "patterns": [
+        "\\b(?:current|live|runtime)\\b.{0,100}\\b(?:VPS|host|OpenClaw|Gateway|service|process|listener|deployment|health)\\b",
+        "\\b(?:VPS|host|OpenClaw|Gateway|service|process|listener|deployment)\\b.{0,100}\\b(?:current|live|runtime|status|health|running)\\b"
+      ],
+      "agent": "neural",
+      "mode": "deterministic",
+      "priority": 120,
+      "scope": "read-only-current-runtime-evidence",
+      "handoff": "HAL calls the neural_evidence tool directly first for deterministic read-only evidence; use Neural agent only when interpretation or reasoning adds value"
+    },
+    {
+      "match": [
+        "small maintenance",
+        "bounded maintenance",
+        "small change",
+        "minor fix",
+        "focused test"
+      ],
+      "patterns": [
+        "\\bsmall\\b.{0,120}\\b(bug|fix|feature|script|ui|configuration|config|test|documentation|dependency|build|repair|maintenance|change)\\b",
+        "\\b(minor|bounded|simple|straightforward|focused)\\b.{0,120}\\b(change|fix|feature|script|test|documentation|maintenance|repair|configuration)\\b",
+        "\\b(small-change|small maintenance|bounded maintenance)\\b",
+        "\\b(add|update|change|fix)\\b.{0,80}\\b(one|a|single|small|minor)\\b.{0,80}\\b(file|test|script|doc|configuration)\\b",
+        "(?!.*\\b(?:large|major|entire|whole|architectural|architecture|redesign|rebuild|migration|migrate|application)\\b)\\b(?:make|inspect|review|fix|update)\\b.{0,80}\\b(?:code\\s+(?:change|update|issue|inspection)|script\\s+(?:change|fix|update))\\b",
+        "(?!.*\\b(?:large|major|entire|whole|architectural|architecture|redesign|rebuild|migration|migrate|application)\\b)\\b(?:inspect|review)\\s+(?:this|the|my)\\s+code\\s*[?.!]*$",
+        "(?!.*\\b(?:large|major|entire|whole|architectural|architecture|redesign|rebuild|migration|migrate|application)\\b)\\b(?:fix|update)\\s+(?:this|the|my)\\s+script\\s*[?.!]*$"
+      ],
+      "agent": "main",
+      "mode": "deterministic",
+      "priority": 100,
+      "scope": "code3-engineering",
+      "handoff": "C0 coordinates engineering through DISCUSS -> GO -> LGM -> CODE3"
+    },
+    {
+      "match": [
+        "security inspection",
+        "security review"
+      ],
+      "patterns": [
+        "\\bsecurity\\b.{0,100}\\b(review|check|audit|inspect|scan)\\b",
+        "\\b(review|check|audit|inspect|scan)\\b.{0,100}\\b(security|exposure|auth|authorization|permission|credential|secret)\\b",
+        "\\b(auth|authorization|permission|credential|secret|exposure)\\b.{0,100}\\b(review|check|audit|inspect|scan)\\b",
+        "\\b(?:security|boundary|exposure|credential leak)\\b.{0,100}\\b(?:issue|risk|status|exposure|boundary|review)\\b"
+      ],
+      "agent": "security-agent",
+      "mode": "deterministic",
+      "priority": 130
+    },
+    {
+      "match": [
+        "Gmail account actions",
+        "Google Calendar account actions",
+        "Google Drive file actions",
+        "Google Docs actions",
+        "Google Sheets actions",
+        "Google Forms actions",
+        "Google Tasks actions",
+        "Google account integration health",
+        "Google Drive trash"
+      ],
+      "patterns": [
+        "\\b(?:is|check|verify|test|inspect)\\b.{0,60}\\b(?:my\\s+)?(?:Google|Gmail)\\s+(?:integration|connection|account|service|status|working)\\b",
+        "\\b(?:check|verify|test|inspect)\\s+(?:my\\s+)?(?:Google|Gmail)\\s+(?:Calendar|Drive)\\b",
+        "\\b(?:check|verify|test)\\s+(?:my\\s+)?(?:Google|Gmail)\\s*[?.!]*$",
+        "\\b(?:is|check|verify|test)\\s+gog\\s+working\\b",
+        "\\b(?:what's|what is)\\s+on\\s+(?:my\\s+)?calendar\\b",
+        "\\b(?:search|read|show|find|list|create|add|update|edit|change|delete|remove|trash|move|upload|download|complete|finish|rename|put|write|append|set|check)\\b.{0,100}\\b(?:my\\s+)?(?:Google\\s+)?(?:Gmail|Calendar(?:\\s+events?)?|Drive(?:\\s+files?)?|Docs?|Sheets?|Forms?|Tasks?)\\b",
+        "\\b(?:search|read|show|find|list|create|add|update|edit|change|delete|remove|trash|move|upload|download|complete|finish|rename|put|write|append|set|check)\\b.{0,100}\\b(?:calendar events?|drive files?|google docs?|google sheets?|google forms?|google tasks?)\\b",
+        "\\b(?:Gmail|Google\\s+Calendar|Calendar\\s+events?|Google\\s+Drive|Drive\\s+files?|Google\\s+Docs?|Google\\s+Sheets?|Google\\s+Forms?|Google\\s+Tasks?)\\b.{0,100}\\b(?:search|read|show|find|list|create|add|update|edit|change|delete|remove|trash|move|upload|download|complete|finish|rename|put|write|append|set|check)\\b",
+        "\\b(?:Google|Gmail|OAuth|external account)\\b.{0,100}\\b(?:status|connection|account|service|health|issue|integration)\\b"
+      ],
+      "agent": "email-agent",
+      "mode": "deterministic",
+      "priority": 125,
+      "scope": "google-integration-and-service-status"
+    },
+    {
+      "match": [
+        "/email",
+        "Gmail",
+        "email"
+      ],
+      "patterns": [
+        "\\b(Gmail|email)\\b.{0,80}\\b(read|search|draft|send|reply|summarize|follow[- ]?up)\\b",
+        "\\b(read|search|draft|send|reply|summarize|follow[- ]?up)\\b.{0,80}\\b(Gmail|email)\\b"
+      ],
+      "agent": "email-agent",
+      "mode": "deterministic",
+      "priority": 125
+    },
+    {
+      "match": [
+        "/lab",
+        "Lab Agent",
+        "canonical current state",
+        "lab status",
+        "lab architecture",
+        "what is blocked"
+      ],
+      "patterns": [
+        "\\b(AI Lab|Lab Agent|lab state|canonical state|current lab state)\\b",
+        "\\b(lab)\\s+(status|inventory|architecture|briefing|models|agents|tasks|changes|decisions|incidents|backups|drift)\\b",
+        "\\b(what changed|what is blocked|what are we working on|what models do we have|what agents do we have|show me the lab architecture)\\b",
+        "\\b(?:check|show|get|what(?:['\u2019]s|\\s+is))\\s+(?:my\\s+)?(?:OpenClaw\\s*/\\s*)?nodes?\\s+(?:status|connectivity|connection)\\b",
+        "\\bnode\\s+status\\b",
+        "\\b(?:check|show|get)\\s+(?:my\\s+)?nodes?\\s*[?.!]*$",
+        "\\b(?:check|show|get)\\s+(?:the\\s+)?Lab(?:\\s+status)?\\s*[?.!]*$",
+        "\\b(?:check|show|get|is)\\s+OpenClaw\\s+(?:system\\s+)?status\\b",
+        "\\bare\\s+(?:my\\s+)?OpenClaw\\s+nodes?\\s+(?:connected|online)\\b",
+        "\\b(?:check|verify|test|is)\\b.{0,40}\\bControl\\s+UI\\b.{0,40}\\b(connectivity|connected|working|available|status)\\b"
+      ],
+      "agent": "main",
+      "mode": "deterministic",
+      "priority": 60,
+      "scope": "lab-v2-live-inspection",
+      "handoff": "Use deterministic Lab V2 command, state, and history paths as the canonical historical source"
+    },
+    {
+      "match": [
+        "/research",
+        "/analysis",
+        "/briefing",
+        "/update",
+        "current research",
+        "web research",
+        "source validation",
+        "evidence review",
+        "current briefing"
+      ],
+      "patterns": [
+        "\\b(current|latest|fresh)\\b.{0,80}\\b(research|information|news|briefing|update|pricing|weather|market)\\b",
+        "\\b(research|investigate|source validation|evidence review|current briefing|daily briefing)\\b",
+        "\\b(verify|validate|check)\\b.{0,80}\\b(source|sources|evidence|provenance)\\b",
+        "\\b(weather)\\b.{0,80}\\b(current|today|forecast|humidity|rain|wind)\\b",
+        "\\b(candidate|businesses|services)\\b.{0,80}\\b(find|research|source|contact)\\b"
+      ],
+      "agent": "research-analysis-agent",
+      "mode": "deterministic",
+      "priority": 70
+    }
+  ],
+  "policies": {
+    "ambiguous": "main",
+    "max_specialist_handoffs": 1,
+    "classification_model_for_obvious_route": false,
+    "full_transcript_forwarding": false,
+    "minimum_sufficient_handoff": [
+      "objective",
+      "constraints",
+      "state_delta",
+      "evidence_reference",
+      "requested_action",
+      "acceptance_criteria"
+    ],
+    "duplicate_suppression": true,
+    "acknowledgement_suppression": true,
+    "notification_loop_prevention": true,
+    "engineering": {
+      "primary_agent": "main",
+      "primary_scope": "code3-engineering",
+      "handoff": "C0 coordinates engineering through DISCUSS -> GO -> LGM -> CODE3",
+      "small_task_unavailable": "halt-and-report-to-HAL"
+    },
+    "final_response_owner": "main",
+    "specialist_results_return_to": "main",
+    "project_sync_fresh_session": true,
+    "designer_go_read_only": {
+      "normal_path": "HAL-first",
+      "fallback_only_when": ["HAL unavailable", "HAL broken", "HAL under investigation", "HAL cannot obtain evidence"],
+      "direct_access_to_approved_lab_evidence": true,
+      "sources_include": [
+        "Neural", "RDC", "files", "logs", "CODE3/job records",
+        "service/state evidence", "other approved read-only sources"
+      ],
+      "relay_every_observation_through_hal": false,
+      "does_not_grant_mutation_or_external_action_authority": true
+    },
+    "hal_runtime_coordination_owner": "main",
+    "mutation_and_external_action": {
+      "current_explicit_lgm_required": true,
+      "execution_coordinator": "main",
+      "engineering_path": "CODE3"
+    },
+    "rdc": {
+      "role": "normal-lightweight-Designer-VPS-bridge",
+      "normal_max_calls_per_task": 2,
+      "normal_target": "<=2 calls per task",
+      "above_limit": "clear reason and owner awareness",
+      "batching_first": [
+        "Neural",
+        "local deterministic"
+      ],
+      "heartbeat": false
+    },
+    "evidence": {
+      "remote_manual_designer_polling": false,
+      "local_deterministic_monitoring": "allowed-and-encouraged-to-preserve-transient-evidence",
+      "durable_job_transitions": "record-and-check-at-meaningful-milestones",
+      "principle": "Don't poll remotely. Don't throw away evidence locally."
+    },
+    "ownership": {
+      "principle": "One fact -> one owner. Views read owners.",
+      "hal": "coordination-routing-ta[REDACTED_TOKEN]",
+      "views": "projections-not-competing-truth-stores"
+    }
+  },
+  "research_analysis_model_policy": {
+    "agent": "research-analysis-agent",
+    "primary": "openai/gpt-6-luna",
+    "fallbacks": [],
+    "reasoning_by_mode": {
+      "QUICK": "high",
+      "STANDARD": "high",
+      "DEEP": "high",
+      "FORENSIC": "high"
+    },
+    "dynamic_switching": false,
+    "fallback_substitution": false
+  },
+  "domain_model": {
+    "01 Engineering": {
+      "owner": "main",
+      "capability": "CODE3 after current explicit owner LGM",
+      "active_agent_added": false
+    },
+    "02 Security": {
+      "owner": "security-agent",
+      "active_agent_added": false
+    },
+    "03 Systems": {
+      "owner": "main",
+      "capability": "Neural for bounded observations; native systems own live facts",
+      "active_agent_added": false
+    },
+    "04 Accounts & Integrations": {
+      "owner": "email-agent",
+      "active_agent_added": false
+    },
+    "05 Research & Product": {
+      "owner": "research-analysis-agent",
+      "active_agent_added": false
+    }
+  }
+}

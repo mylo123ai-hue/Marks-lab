@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <meta name="description" content="Read-only private operations overview for OpenClaw Lab.">
+  <link rel="icon" href="data:,">
+  <title>Mission Control · OpenClaw Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Mission Control navigation">
+      <a class="brand" href="/" aria-label="OpenClaw Lab home"><span class="brand-mark" aria-hidden="true">◈</span><span>OPENCLAW <b>LAB</b></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Dashboard sections">
+        <a href="#overview" aria-current="page"><span>◫</span>Overview</a>
+        <a href="#operations"><span>⌘</span>System Status</a>
+        <a href="#usage"><span>▥</span>Usage &amp; Cost</a>
+        <a href="#attention"><span>◇</span>Needs Attention <i id="attention-count" class="nav-count">—</i></a>
+        <a href="#live-work"><span>⌁</span>HAL Live Work</a>
+        <a href="#project-sync"><span>⇄</span>Project Sync</a>
+        <a href="#activity"><span>◷</span>CODE3 Activity</a>
+        <a href="#freshness"><span>◌</span>Data Freshness</a>
+      </nav>
+      <div class="side-label specialist-label">SPECIALIST VIEWS</div>
+      <nav class="side-nav specialist-nav" aria-label="Specialist dashboards">
+        <a href="/code3/">CODE3 <span class="external">↗</span></a>
+        <a href="/project-sync/">Project Sync <span class="external">↗</span></a>
+        <a href="/neural/">Neural <span class="external">↗</span></a>
+        <a href="/usage-jobs/">Usage &amp; Jobs <span class="external">↗</span></a>
+      </nav>
+      <div class="side-bottom"><span class="private-dot"></span>PRIVATE · READ ONLY</div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs">OPENCLAW LAB <span>/</span> MISSION CONTROL</div>
+        <div class="top-actions"><span class="live-mark"><i></i> LIVE DATA</span><button id="refresh" class="refresh" type="button"><span aria-hidden="true">↻</span> Refresh</button></div>
+      </header>
+      <main id="main">
+        <section id="overview" class="page-heading" aria-labelledby="page-title">
+          <div><div class="eyebrow">OPERATIONS OVERVIEW <span id="overall-status" class="pill pending">CONNECTING</span></div><h1 id="page-title">Mission Control</h1><p>A live read-only view across the Lab's operational systems.</p></div>
+          <div class="updated"><span class="pulse"></span><span id="last-updated">Connecting to read-only sources…</span></div>
+        </section>
+        <section id="operations" class="section-block" aria-labelledby="operations-title">
+          <div class="section-title"><div><span class="section-kicker">SYSTEM STATUS</span><h2 id="operations-title">Operations &amp; System Status</h2></div><span class="subtle">Bounded host and systemd evidence</span></div>
+          <div class="ops-grid status-grid">
+            <article class="panel info-card"><div class="card-heading"><span class="icon-box cyan">⌁</span><div><h3>Gateway</h3><span class="card-caption">User service evidence</span></div><span id="gateway-state" class="status-dot unknown">UNKNOWN</span></div><div id="gateway-content" class="detail-lines"><div class="detail-line"><span>Service state</span><b>Unknown</b></div></div><p class="coverage-note">Systemd fields only. A service state is not proof of end-to-end health.</p></article>
+            <article class="panel info-card"><div class="card-heading"><span class="icon-box green">⌂</span><div><h3>Host Health</h3><span class="card-caption">Neural host projection</span></div><span id="host-state" class="status-dot unknown">UNKNOWN</span></div><div id="host-content" class="host-metrics"><div class="host-metric"><span>CPU busy</span><b>—</b></div><div class="host-metric"><span>Memory</span><b>—</b></div><div class="host-metric"><span>Root disk</span><b>—</b></div></div><p class="coverage-note" id="host-source">Host metrics unavailable.</p></article>
+            <article class="panel info-card"><div class="card-heading"><span class="icon-box amber">◷</span><div><h3>Automations</h3><span class="card-caption">Persisted scheduler evidence</span></div><span id="automation-state" class="status-dot unknown">UNKNOWN</span></div><div id="automation-content" class="detail-lines"><div class="detail-line"><span>Inventory total</span><b>Unknown</b></div></div><p id="automation-source" class="coverage-note">Approved System Health scheduler probes only.</p></article>
+            <article class="panel info-card"><div class="card-heading"><span class="icon-box rose">⌁</span><div><h3>System Health &amp; Issues</h3><span class="card-caption">Persisted Lab V2 owner files</span></div><span id="system-state" class="status-dot unknown">UNKNOWN</span></div><div id="system-content" class="detail-lines"><div class="detail-line"><span>Overall</span><b>Unknown</b></div></div><p id="system-source" class="coverage-note">No probes are rerun by this page.</p></article>
+          </div>
+        </section>
+        <section id="usage" class="section-block" aria-labelledby="usage-title">
+          <div class="section-title"><div><span class="section-kicker">OBSERVED USAGE</span><h2 id="usage-title">Usage &amp; Cost Trends</h2></div><a class="subtle-link" href="/usage-jobs/">View Usage &amp; Jobs ↗</a></div>
+        <article class="panel usage-panel"><div class="usage-top"><div><span class="card-label">DAILY RECORDED TOKENS</span><strong id="usage-total">—</strong><span id="usage-period" class="summary-detail">Latest 30 available days</span></div><div class="legend"><span><i class="legend-dot input"></i>Input</span><span><i class="legend-dot output"></i>Output</span><span><i class="legend-dot cache"></i>Cache</span><span id="cost-legend" hidden><i class="legend-dot cost"></i>Cost</span></div></div><div id="usage-chart" class="chart" role="img" aria-label="Daily usage token chart"><div class="empty-state">Usage trend unavailable until a supported source responds.</div></div><div id="usage-axis" class="chart-axis"></div><p id="usage-note" class="coverage-note">Usage &amp; Jobs projection only. Cost trends appear only when recorded daily cost is available.</p></article>
+        </section>
+        <section id="attention" class="section-block" aria-labelledby="attention-title">
+          <div class="section-title"><div><span class="section-kicker">CURRENT EVIDENCE</span><h2 id="attention-title">Needs Attention</h2></div><span class="subtle" id="attention-summary">Checking current sources</span></div>
+          <div class="attention-counts"><div><strong id="confirmed-count">—</strong><span>confirmed outstanding</span></div><div><strong id="decision-count">—</strong><span>recorded decisions · resolution not tracked</span></div></div>
+          <div id="attention-list" class="attention-list" aria-live="polite"><div class="attention-item muted-item">Waiting for source responses…</div></div>
+          <details id="attention-overflow" class="history-disclosure attention-overflow" hidden><summary id="attention-overflow-label">Show more confirmed findings</summary><div id="attention-overflow-list" class="attention-list"></div></details>
+          <p id="attention-coverage" class="coverage-note">Current issue and System Health source coverage is being checked.</p>
+          <details class="history-disclosure historical-attention"><summary>Recorded decisions — resolution not tracked</summary><p class="coverage-note">PROJECT SYNC ACTION_REQUIRED records retain their original status and timestamp. They do not confirm a current outstanding issue. CODE3 outcomes are listed in CODE3 Activity.</p><div id="attention-decisions" class="record-list"></div></details>
+        </section>
+        <section id="live-work" class="summary-grid section-block" aria-label="HAL live work">
+          <article class="panel summary-card hal-summary" data-accent="cyan"><div class="card-top"><span class="card-label">HAL / PROJECT SYNC — RECENT CANONICAL WORK</span><span id="hal-state" class="status-dot unknown">UNKNOWN</span></div><strong id="hal-metric" class="summary-value">—</strong><span id="hal-detail" class="summary-detail">Canonical Project Sync history unavailable</span><div id="hal-recent" class="summary-records"></div><p class="coverage-note">Counts and titles use the bounded canonical PROJECT SYNC window only; they do not represent manual HAL sessions or all active work.</p><a href="/project-sync/" class="card-link">Open Project Sync <span>↗</span></a></article>
+          
+        </section>
+        <section id="project-sync" class="section-block" aria-labelledby="project-sync-title">
+          <div class="section-title"><div><span class="section-kicker">BOUNDED TASK HISTORY</span><h2 id="project-sync-title">Project Sync History</h2></div><span class="subtle" id="sync-window">Latest 5 of available history</span></div>
+          <div class="live-record-grid"><article class="panel info-card"><div id="sync-records" class="record-list"><div class="empty-state">Loading task history…</div></div><p class="coverage-note">Manual HAL sessions are not canonical PROJECT SYNC tasks. The dedicated owner route retains the full available history.</p></article></div>
+        </section>
+        <section id="activity" class="panel section-block activity-panel code3-activity-panel" aria-labelledby="activity-title">
+          <div class="section-title"><div><span class="section-kicker">LIVE STATE + BOUNDED HISTORY</span><h2 id="activity-title">CODE3 Activity</h2></div><div class="code3-card-actions"><span class="subtle" id="code3-state-label">Connecting to CODE3</span><a class="subtle-link" href="/code3/">Open CODE3 ↗</a></div></div>
+          <div class="code3-live-summary"><strong id="code3-counts">— running · — queued</strong><span id="code3-fetched">Fetched —</span></div>
+          <div id="code3-live-rows" class="code3-live-rows"><div class="empty-state">Loading running and queued work…</div></div>
+          <div class="code3-history-heading"><h3>Latest terminal jobs</h3><span id="code3-window">Five newest rows · bounded recent window</span></div>
+          <div id="code3-history" class="code3-history"><div class="empty-state">Loading terminal job records…</div></div>
+          <p id="code3-note" class="coverage-note">Source: <code>/code3/api/state</code>. The five rows are a bounded recent window, not full history. PASS records the CODE3 outcome and does not independently verify a Lab change. Per-job cost and cache-write data are unavailable in the existing schema.</p>
+        </section>
+        <section id="freshness" class="panel section-block freshness-panel" aria-labelledby="freshness-title">
+          <div class="section-title"><div><span class="section-kicker">SOURCE COVERAGE</span><h2 id="freshness-title">Data Freshness</h2></div><button id="refresh-bottom" class="text-button" type="button">Refresh sources ↻</button></div>
+          <div id="freshness-grid" class="freshness-grid"></div>
+        </section>
+        <section class="section-block specialists" aria-labelledby="specialists-title"><div class="section-title"><div><span class="section-kicker">DRILL DOWN</span><h2 id="specialists-title">Specialist Views</h2></div></div><div class="specialist-cards"><a href="/code3/"><b>CODE3</b><span>Engineering queue and jobs</span><i>↗</i></a><a href="/project-sync/"><b>Project Sync</b><span>Task handoffs and results</span><i>↗</i></a><a href="/neural/"><b>Neural</b><span>Host and runtime evidence</span><i>↗</i></a><a href="/usage-jobs/"><b>Usage &amp; Jobs</b><span>Usage, cost, outcomes and turnaround</span><i>↗</i></a></div></section>
+        <footer class="footer">MISSION CONTROL V2.3 <span>·</span> PRIVATE TAILNET <span>·</span> READ ONLY</footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

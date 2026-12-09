@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Submit one approved independent job to CODE3."""
+import argparse
+import json
+import pathlib
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from core import CONFIG, submit, rollback_preflight
+
+if sys.argv[1:2] == ["--rollback-preflight"]:
+    preflight_parser = argparse.ArgumentParser(description="Read-only data-aware source downgrade guard")
+    preflight_parser.add_argument("--state-root", type=pathlib.Path,
+                                  help="Explicit CODE3 state tree; never modifies its records")
+    preflight_args = preflight_parser.parse_args(sys.argv[2:])
+    result = rollback_preflight(state_root=preflight_args.state_root)
+    print(json.dumps(result))
+    raise SystemExit(0 if result["safe"] else 2)
+
+parser = argparse.ArgumentParser(description="Submit one LGM-approved CODE3 job")
+parser.add_argument("title")
+parser.add_argument("prompt_file", type=pathlib.Path)
+parser.add_argument("--workdir", required=True)
+parser.add_argument("--model", default=CONFIG["default_model"])
+parser.add_argument("--reasoning", default=CONFIG["default_reasoning"])
+parser.add_argument("--publish-path", help="Optional private HTTPS 8443 static path, e.g. /arcade/")
+parser.add_argument("--not-before", help="Optional ISO 8601 start time with timezone, e.g. 2026-10-03T22:30:00Z")
+parser.add_argument("--submission-key", help="Stable caller key; identical resubmission returns the existing job")
+parser.add_argument("--task-id", help="Caller correlation only; grants no authority")
+parser.add_argument("--contract-file", type=pathlib.Path, help="Optional version=2 expected-criteria JSON")
+parser.add_argument("--receipt-json", action="store_true", help="Print committed job identity and socket wake status")
+def runtime_seconds(value):
+    try:
+        parsed = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("must be an integer from 1 to 86400") from exc
+    if not 1 <= parsed <= 86400:
+        raise argparse.ArgumentTypeError("must be an integer from 1 to 86400")
+    return parsed
+parser.add_argument("--max-runtime-seconds", type=runtime_seconds,
+                    help="Optional wall-clock limit, 1-86400 seconds; omitted means unlimited")
+parser.add_argument("--lgm-approved", action="store_true", required=True)
+args = parser.parse_args()
+spec = {"title": args.title, "prompt": args.prompt_file.read_text(),
+        "workdir": args.workdir, "model": args.model, "reasoning": args.reasoning,
+        "publish_path": args.publish_path, "approved": args.lgm_approved}
+if args.not_before is not None:
+    spec["not_before"] = args.not_before
+if args.max_runtime_seconds is not None:
+    spec["max_runtime_seconds"] = args.max_runtime_seconds
+for key in ("submission_key", "task_id"):
+    if getattr(args, key) is not None:
+        spec[key] = getattr(args, key)
+if args.contract_file is not None:
+    if args.contract_file.stat().st_size > 65536:
+        parser.error("contract file exceeds 65536 bytes")
+    spec["contract"] = json.loads(args.contract_file.read_text(encoding="utf-8"))
+print(json.dumps(submit(spec, receipt=True)) if args.receipt_json else submit(spec))
