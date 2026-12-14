@@ -6,6 +6,13 @@
 
 Public-safe conceptual view of the documented engineering workflow. This overview adds no live infrastructure details. See the existing showcase description and limits below.
 
+
+### Four principles of bounded engineering
+
+![Four principles of bounded engineering: SCOPE: A fresh task contract defines limits; AUTHORITY: Human approval before execution; RECOVERY: Fail closed and preserve evidence; REVIEW: A process exit is not proof of success](docs/readme-showcase/feature-story.svg)
+
+Source: existing README, architecture and engineering judgment.
+
 ![OPENCLAW LAB conceptual workflow: Define goal → Design task → Execute approved scope → Review evidence](docs/readme-showcase/workflow.svg)
 
 <details>
