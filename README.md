@@ -1,4 +1,24 @@
+![OpenClaw Lab banner](docs/readme-showcase/banner.svg)
+
 # OpenClaw Lab
+
+## Project at a glance
+
+Public-safe conceptual view of the documented engineering workflow. This overview adds no live infrastructure details. See the existing showcase description and limits below.
+
+```mermaid
+flowchart TD
+  A["Define goal"]
+  B["Design task"]
+  C["Execute approved scope"]
+  D["Review evidence"]
+  A --> B
+  B --> C
+  C --> D
+```
+
+---
+
 ### Bounded autonomy for practical AI engineering
 
 **OpenClaw Lab explores how AI agents can do useful engineering work while staying inside human-authorized boundaries and returning results that can be checked.**
