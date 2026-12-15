@@ -1,4 +1,38 @@
+![OpenClaw Lab banner](docs/readme-showcase/banner.svg)
+
 # OpenClaw Lab
+
+## Project at a glance
+
+Public-safe conceptual view of the documented engineering workflow. This overview adds no live infrastructure details. See the existing showcase description and limits below.
+
+
+### Four principles of bounded engineering
+
+![Four principles of bounded engineering: SCOPE: A fresh task contract defines limits; AUTHORITY: Human approval before execution; RECOVERY: Fail closed and preserve evidence; REVIEW: A process exit is not proof of success](docs/readme-showcase/feature-story.svg)
+
+Source: existing README, architecture and engineering judgment.
+
+![OPENCLAW LAB conceptual workflow: Define goal → Design task → Execute approved scope → Review evidence](docs/readme-showcase/workflow.svg)
+
+<details>
+<summary>Text and Mermaid workflow</summary>
+
+```mermaid
+flowchart TD
+  A["Define goal"]
+  B["Design task"]
+  C["Execute approved scope"]
+  D["Review evidence"]
+  A --> B
+  B --> C
+  C --> D
+```
+
+</details>
+
+---
+
 ### Bounded autonomy for practical AI engineering
 
 **OpenClaw Lab explores how AI agents can do useful engineering work while staying inside human-authorized boundaries and returning results that can be checked.**
